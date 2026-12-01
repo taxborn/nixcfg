@@ -50,12 +50,12 @@
 
     # Pinned like tranquil-src. Piper migrates its schema on startup.
     tealfm-piper = {
-      url = "github:teal-fm/piper/edf0963e5db13115d836c21144f02c0dc051ff5b";
+      url = "github:teal-fm/piper/6721cd8405c98c2c7354b8bbef58ee4d74c7eb58";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Pinned like tranquil-src. Pre-alpha, and the daemon rewrites its own settings files.
-    albedo.url = "git+https://tangled.org/did:plc:l7hhzcbqqvpcquau5waryzdu?ref=main&rev=303840f71658a259458e590dde49c05261473556";
+    albedo.url = "git+https://tangled.org/did:plc:l7hhzcbqqvpcquau5waryzdu?ref=main&rev=e5be33eb69b861da696eeb9e3338353afb9d0670";
 
     # Pinned like tranquil-src. The Tangled CLI, built with its own nixpkgs.
     tg.url = "git+https://tangled.org/aly.codes/tg?ref=master&rev=9e37dcfee7baf146cfbdc99ca19c29a3aa1e9936";

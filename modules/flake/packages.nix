@@ -1,8 +1,8 @@
 { inputs, ... }:
 let
-  tranquilVersion = "0.8.0-unstable-${inputs.tranquil-src.shortRev}";
+  tranquilVersion = "0.9.1-unstable-${inputs.tranquil-src.shortRev}";
 
-  piperVersion = "0.1.1-unstable-${inputs.tealfm-piper.shortRev}";
+  piperVersion = "0.2.3-unstable-${inputs.tealfm-piper.shortRev}";
 
   frontendRoot = "source/frontend";
 in
