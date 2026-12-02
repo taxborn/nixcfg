@@ -4,12 +4,6 @@ output "Shenzhen KTC Technology Group H27T22 0x00000001" {
     scale 1
 }
 
-output "Acer Technologies H233H LHB0D0228550" {
-    mode "1920x1080@60"
-    position x=2560 y=368
-    scale 1
-}
-
 output "eDP-1" {
     scale 2
 }

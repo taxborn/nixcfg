@@ -26,11 +26,9 @@ Edit [`config.kdl`](../modules/home/niri/config.kdl) for Niri. Home Manager inst
 `~/.config/niri/config.kdl`. It preserves the existing display setup:
 
 - Uranium's KTC H27T22 (DP-3) uses 2560×1440 at 165 Hz, scale 1, position 0,0.
-- Uranium's Acer H233H (HDMI-A-1) uses 1920×1080 at 60 Hz, scale 1, position
-  2560,368.
 - eDP-1 uses its preferred mode and scale 2.
 
-The external monitors are matched by make, model and serial, not by connector.
+The external monitor is matched by make, model and serial, not by connector.
 Tungsten's Intel GPU also has DP-3 and HDMI-A-1 connectors. A connector match
 would apply Uranium's mode and position to any monitor plugged into the laptop.
 
