@@ -3,6 +3,7 @@
   lib,
   osConfig,
   pkgs,
+  self,
   ...
 }:
 {
@@ -61,6 +62,7 @@
       papers
       pwvucontrol
       spotify
+      self.packages.${pkgs.stdenv.hostPlatform.system}.tg
       vesktop
       vlc
 

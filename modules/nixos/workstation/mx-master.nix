@@ -1,8 +1,6 @@
 {
   hardware.logitech.wireless.enable = true;
-  programs.solaar.enable = true;
 
-  # Solaar's userService must stay off. It fights logiops over HID++.
   services.logiops = {
     enable = true;
     config.devices = [

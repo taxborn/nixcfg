@@ -109,10 +109,8 @@ session.
 ## hardware
 
 - **MX Master 3S.** The thumb button emits no `BTN_*` event, so logiops claims it
-  over HID++ and synthesises key combos through uinput, which Niri binds.
-  Solaar is installed only to read the device name. Its `userService` must stay
-  off, because it drives HID++ on the same device. The gesture button's CID is
-  `195` (0xc3).
+  over HID++ and synthesises key combos through uinput, which Niri binds. The
+  gesture button's CID is `195` (0xc3).
 - **YubiKey.** pcscd must run, or every YubiKey age identity fails to decrypt,
   including `just restore-keys`. `age-plugin-yubikey` is on PATH for interactive
   `agenix -d`. agenix's activation uses a wrapped `age` with the plugin on its
