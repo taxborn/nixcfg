@@ -28,10 +28,10 @@ enable switches or profiles.
 - [ ] Run `just restore-all`. Test a restore of the PDS database and blobs, the
       knot, Vaultwarden, Paperless and both Minecraft worlds.
 - [ ] Keep a copy of the data outside rsync.net, Helium and Uranium.
-- [ ] Add your own PLC rotation key, first in the list, and keep the private half
-      offline. On 2026-12-02 the DID had one rotation key, the same as its
-      signing key, so only the PDS can change the identity.
-      `goat account plc add-rotation-key --first`.
+- [x] Add your own PLC rotation key, first in the list. Done 2026-12-02,
+      `did:key:zDnaetyay3Shhixd3zguwC7gpfMQ7PaeQu9C6pWDufhRd9AUn` (P-256). The
+      private half is in Vaultwarden.
+- [ ] Put a second copy of it offline. Vaultwarden runs on Argon with the PDS.
 - [ ] Leave rsync.net, Helium's external HDD and Uranium's backup SSD alone
       until the new hosts are restored and checked.
 
