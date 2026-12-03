@@ -34,7 +34,7 @@ back old host keys, Tailscale identities and Secure Boot keys.
 Values that must be restored: the PDS `MASTER_KEY` and `KNOT_MASTER_KEY`, with
 their data. Also restore Atuin's client encryption key from a workstation, or
 the server dump is unreadable. The spindle's P-256 key must be restored too,
-unless you re-register the spindle. Whether either can be rotated is not yet researched. Generate
+unless you re-register the spindle. Whether the two master keys can be rotated is not yet researched. Generate
 everything else new, including borg repositories and passphrases. Change
 passwords and API tokens at the provider. The old ones are in public classical
 ciphertext.
