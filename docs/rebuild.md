@@ -261,13 +261,35 @@ Changes that follow:
 
 ## order
 
-1. Offline bundle and restore tests.
-2. Build the new modules and run hosts in VMs.
-3. Tailnet policy, written to allow old and new hosts during the move.
-4. Carbon, Tungsten, Helium, agent VM, Argon, Uranium. Restore and reboot test
-   after each.
-5. Retire old borg repositories, old keys and old tailnet nodes. Then reset the
-   YubiKey applets you no longer use.
+1. **Mirror code to GitHub.** Repoint `origin` there and drop the knot push URL.
+   Keep a `pre-rebuild` tag, since exporting old archives needs the old
+   `secrets/`.
+2. **New identity on the spare YubiKey.** Add its keys to GitHub, rsync.net and
+   Tangled. The primary stays untouched until step 8. Check every account login
+   works without Vaultwarden. Make the recovery age identity.
+3. **Build and VM-test the new config.** Nothing is down yet.
+4. **Offline kit.** Recovery identity and PLC rotation key somewhere off Argon
+   and Uranium, an encrypted Bitwarden export, old borg passphrases, an
+   installer USB and a local clone of this repo.
+5. **Tailnet policy**, allowing old and new hosts.
+6. **Freeze, back up and export.** Old hosts cannot back up to a rebuilt
+   Helium (new host key, new `authorized_keys`). So either freeze every host and
+   export every tarball before any wipe, which is one long outage, or export the
+   hosts after Helium from rsync.net.
+7. **Rebuild:** Carbon, Tungsten, Helium, agent VM, Argon, Uranium. Restore and
+   reboot test after each. Unplug Helium's external HDD during its install.
+   Tungsten must work as the admin machine before Uranium goes. Give new borg
+   repositories new paths, so they do not collide with the old ones.
+8. **Retire** old borg repositories, keys and tailnet nodes. Then reset the old
+   primary and enroll it as the spare.
+
+YubiKey resets:
+
+- Do not run `ykman fido reset`. It breaks every WebAuthn and U2F login,
+  GitHub included. New `ed25519-sk` keys do not need it.
+- Reset OpenPGP only after GitHub and rsync.net accept the new key.
+- Reset PIV only after the old borg passphrases are in the recovery bundle. It
+  is the only thing that decrypts the old `.age` files once hosts are wiped.
 
 Helium holds the second backup copy and Argon's data depends on it, so do not
 start Helium without a verified third copy.
