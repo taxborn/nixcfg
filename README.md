@@ -18,6 +18,7 @@ agenix, and disko.
 | [secrets](./docs/secrets.md) | agenix rules, who can decrypt what, day-to-day commands |
 | [keys](./docs/keys.md) | the public key material and what reads each file |
 | [desktop](./docs/desktop.md) | the workstations, Niri and home-manager |
+| [neovim](./docs/neovim.md) | the editor config, its plugins and language tools |
 | [decisions](./docs/decisions.md) | settings that look removable and are not |
 
 ## layout

@@ -10,6 +10,7 @@
   imports = [
     ./niri
     ./programs/ghostty.nix
+    ./programs/neovim/workstation.nix
     ./programs/nix-search.nix
     ./programs/yubikey.nix
     ./programs/zed.nix
