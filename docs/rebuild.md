@@ -11,6 +11,10 @@ Background and sources are in [pqc.md](./pqc.md).
 - The config repo and its `.age` files stay public.
 - Tailscale stays.
 - Every service in today's config stays.
+- Vaultwarden stays public on Argon, for devices outside the tailnet. Keep
+  signups off, and turn on two-factor login for each account.
+- No extra VPS. Minecraft `mnb` stays on Argon.
+- GPG is dropped. Git signs with SSH keys.
 - The coding agent moves into an always-on VM on Helium.
 
 Kept from today: flake-parts, one file per service, `homelab.nix`, and no
@@ -57,10 +61,8 @@ Constraints, measured on 2026-12-02:
 
 - Carbon has 11 GiB. Its Minecraft server holds 5.1 GiB and one spindle job
   takes up to 4.6 GiB. A second 5 GiB server does not fit, so `mnb` stays on
-  Argon behind its sandbox. Moving it needs a bigger or third VPS.
+  Argon behind its sandbox.
 - braxton.is stays on Carbon. It runs whatever CI built, so it belongs with CI.
-- Vaultwarden stays on Argon. Moving it to Helium would narrow its exposure
-  and put it behind a home connection. It is an open choice below.
 
 The weekly flake update must push a branch for review, not `main`. Today a
 compromised CI job on Carbon can change what every host deploys next.
@@ -123,7 +125,7 @@ and a listing of `/var/lib`.
 | host age | native `age1pq1`, one per host | |
 | recovery age | offline, passphrase-wrapped `age1pq1` | |
 | forge SSH | plain `ssh-ed25519`, never authorized on servers | Tangled and the knot advertise neither `sk-ssh-ed25519` nor ML-DSA |
-| git signing | ML-DSA over SSH | forges likely will not verify it. Keeping GPG for signing only is the alternative |
+| git signing | `ed25519-sk` on the YubiKey, used for nothing else | neither forge verifies ML-DSA. See below |
 | borg client | ML-DSA, one per host | |
 
 The forge key keeps pushes to `origin` and the flake update working. Prefer it
@@ -148,6 +150,46 @@ Install: generate each host's SSH and age keys beforehand, commit the public
 halves, encrypt to them, and inject the private halves with
 `nixos-anywhere --extra-files` into `/persist`. The private keys pass through
 the workstation, so generate them on tmpfs and delete them after.
+
+## git signing
+
+Checked on 2026-12-02 by reading source, not by pushing a signed commit.
+
+- GitHub's verification library,
+  [ssh_data](https://github.com/github/ssh_data/blob/main/lib/ssh_data/public_key.rb),
+  accepts `ssh-ed25519` and `sk-ssh-ed25519`. It has no ML-DSA.
+- Tangled (core at `f0dba63`) accepts both in profile settings
+  (`web/src/lib/api/settings.ts`) and verifies both in knotmirror, which builds
+  `ssh-key` with ed25519 and ECDSA only. No ML-DSA.
+- Tangled matches the **committer** email to your account, then looks for the
+  key on that profile with `sign` usage or no usage set
+  (`web/src/lib/api/repoIndex.ts`).
+- Tangled checks on each view. Removing an old key from the profile unverifies
+  its commits, so leave retired signing keys there. GitHub
+  [keeps a record](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
+  made at push time, so old GPG-signed commits stay verified there.
+
+Signatures stay classical until a forge verifies ML-DSA. Each signed commit
+needs a touch, so a rebase of many commits needs many. Pushing still uses the
+forge key, because the SSH servers do not accept `sk` keys.
+
+- [ ] Add the public key to GitHub as a signing key and to Tangled with `sign`
+      usage. Add the spare YubiKey's key too.
+- [ ] Set `gpg.format = "ssh"`, `signing.key` and
+      `gpg.ssh.allowedSignersFile`, as `albedo.nix` already does for the agent.
+- [ ] Push one signed commit and check the badge on both forges.
+
+Removing GPG:
+
+- [ ] Delete `modules/home/programs/gpg.nix` (including the scdaemon
+      `disable-ccid` workaround), `keys/pgp.asc` and its row in
+      [keys](./keys.md), `homelab.owner.gpgKey` and its option,
+      `services.gpg-agent`, and the `yk-restart` and `yk-resocket` aliases.
+- [ ] Update the git and gpg notes in [desktop](./desktop.md).
+- [ ] Before resetting the YubiKey's OpenPGP applet, decrypt anything still
+      encrypted to the old PGP key.
+- [ ] For the rsync.net fingerprint check in [backups](./backups.md), use
+      `nix shell nixpkgs#gnupg`.
 
 ## tailscale
 
@@ -231,9 +273,3 @@ start Helium without a verified third copy.
 
 Phases 1 to 3 become key generation and new values at install. Phase 4 becomes
 the format options above. Phase 5 still applies to the new config.
-
-## open
-
-- Vaultwarden on Argon (public) or Helium (tailnet only).
-- A bigger or third VPS to get Minecraft off Argon.
-- Drop GPG entirely, or keep it for signing.
