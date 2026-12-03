@@ -134,7 +134,7 @@ Per host:
 | host | also |
 | --- | --- |
 | carbon | spindle: restore its key and database, or re-register and re-add `NIXCFG_PUSH_KEY` and the braxton.is deploy key. New deploy key either way |
-| tungsten, uranium, helium | Clear the firmware PK first, so lanzaboote can enroll. Read the [do-not list](../README.md#do-not) before touching Tungsten's BIOS. Enroll FIDO2 and a recovery passphrase |
+| tungsten, uranium, helium | Clear the firmware PK first, so lanzaboote can enroll. Read the [do-not list](../README.md#do-not) before touching Tungsten's BIOS. Workstations enroll FIDO2, Helium its TPM. All get a recovery passphrase |
 | helium also | Unplug the external HDD during the install. Check Paperless and the borg repositories after |
 | agent VM | Redo the `albedo`, `gh` and `tg` logins. Register its new signing key |
 | argon | Lower DNS TTLs beforehand if the IP changes. Update `keys/knot_argon.pub` if the knot's host key changed |
