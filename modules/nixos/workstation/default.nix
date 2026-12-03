@@ -49,7 +49,6 @@
     nil
     nixd
     nixfmt
-    ddcutil
   ];
 
   programs = {
@@ -119,8 +118,6 @@
     btrfs.guiTools = true;
   };
 
-  users.users.${config.homelab.owner.username}.extraGroups = [ "i2c" ];
-
   security.rtkit.enable = true;
 
   services.pipewire = {
@@ -134,7 +131,6 @@
 
   hardware = {
     bluetooth.enable = true;
-    i2c.enable = true;
     keyboard.qmk.enable = true;
   };
 }

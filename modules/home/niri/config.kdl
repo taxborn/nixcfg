@@ -63,7 +63,8 @@ binds {
     XF86AudioPrev allow-when-locked=true repeat=false { spawn "playerctl" "previous"; }
 
     // Noctalia owns the backlight and draws the OSD, so these go through it
-    // rather than brightnessctl.
+    // rather than brightnessctl. External monitors stay dark until DDC is
+    // wired up: Noctalia needs ddcutil plus hardware.i2c, neither present.
     XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
     XF86KbdBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "keyboard-backlight-up"; }

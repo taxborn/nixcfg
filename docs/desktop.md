@@ -33,11 +33,6 @@ External monitors are matched by make, model and serial, not by connector.
 Tungsten's Intel GPU also has DP-3 and HDMI-A-1 connectors. A connector match
 would apply Uranium's modes and positions to any monitor plugged into the laptop.
 
-External monitor brightness goes over DDC/CI. The workstation module installs
-`ddcutil`, loads I2C support and adds the owner to the `i2c` group, and the
-Noctalia seed sets `brightness.enable_ddcutil`. A machine that already has a
-`config.toml` needs that setting turned on once by hand.
-
 Home Manager copies [`noctalia.toml`](../modules/home/niri/noctalia.toml) to
 `~/.config/noctalia/config.toml` only when that file does not exist. The seed
 enables authentication prompts and the lockscreen, including locking before
