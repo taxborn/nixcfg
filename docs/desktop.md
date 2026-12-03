@@ -26,11 +26,12 @@ Edit [`config.kdl`](../modules/home/niri/config.kdl) for Niri. Home Manager inst
 `~/.config/niri/config.kdl`. It preserves the existing display setup:
 
 - Uranium's KTC H27T22 (DP-3) uses 2560×1440 at 165 Hz, scale 1, position 0,0.
+- Uranium's KTC H27T22S (DP-2) uses 2560×1440 at 180 Hz, scale 1, position 2560,0.
 - eDP-1 uses its preferred mode and scale 2.
 
-The external monitor is matched by make, model and serial, not by connector.
+External monitors are matched by make, model and serial, not by connector.
 Tungsten's Intel GPU also has DP-3 and HDMI-A-1 connectors. A connector match
-would apply Uranium's mode and position to any monitor plugged into the laptop.
+would apply Uranium's modes and positions to any monitor plugged into the laptop.
 
 Home Manager copies [`noctalia.toml`](../modules/home/niri/noctalia.toml) to
 `~/.config/noctalia/config.toml` only when that file does not exist. The seed
