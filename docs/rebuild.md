@@ -32,7 +32,9 @@ enable switches or profiles.
 back old host keys, Tailscale identities and Secure Boot keys.
 
 Values that must be restored: the PDS `MASTER_KEY` and `KNOT_MASTER_KEY`, with
-their data. Whether either can be rotated is not yet researched. Generate
+their data. Also restore Atuin's client encryption key from a workstation, or
+the server dump is unreadable. The spindle's P-256 key must be restored too,
+unless you re-register the spindle. Whether either can be rotated is not yet researched. Generate
 everything else new, including borg repositories and passphrases. Change
 passwords and API tokens at the provider. The old ones are in public classical
 ciphertext.
@@ -65,9 +67,18 @@ compromised CI job on Carbon can change what every host deploys next.
 
 ## impermanence
 
-tmpfs `/`, with `/nix` and `/persist` on disk. Use
+Root is emptied on every boot, with `/nix` and `/persist` kept. Use
 [preservation](https://github.com/nix-community/preservation) or impermanence,
 at the cost of one input. `/home` stays persistent on workstations.
+
+- OVH hosts roll `/` back to a blank btrfs snapshot in the initrd. A tmpfs root
+  is too tight on Carbon, which had 5.3 GiB available against spindle jobs of
+  up to 4.6 GiB, and keeps Docker state and CI builds under `/`.
+- Other hosts can use tmpfs `/`.
+- `/persist` needs `neededForBoot = true`. Point `age.identityPaths` at the
+  `/persist/...` path itself, not at a bind mount of it.
+- The initrd is already systemd-based on every host. This nixpkgs has removed
+  the scripted one.
 
 Persist on every host:
 
@@ -111,9 +122,19 @@ and a listing of `/var/lib`.
 | host SSH | ed25519 and ML-DSA, no RSA | pin both |
 | host age | native `age1pq1`, one per host | |
 | recovery age | offline, passphrase-wrapped `age1pq1` | |
+| forge SSH | plain `ssh-ed25519`, never authorized on servers | Tangled and the knot advertise neither `sk-ssh-ed25519` nor ML-DSA |
 | git signing | ML-DSA over SSH | forges likely will not verify it. Keeping GPG for signing only is the alternative |
 | borg client | ML-DSA, one per host | |
 
+The forge key keeps pushes to `origin` and the flake update working. Prefer it
+hardware-bound: an Ed25519 key in a YubiKey PIV slot, loaded with `ssh-add -s`.
+`ykman` offers the algorithm. Loading it into OpenSSH through PKCS#11 is not
+tested. The fallback is a passphrase-protected file key. Limit it to the forge
+hosts with `IdentitiesOnly`.
+
+- Under `publickey,publickey`, each connection needs a touch, and
+  `just update <host>` opens several. Add `ControlMaster auto` and
+  `ControlPersist` for the fleet hosts.
 - Servers require `publickey,publickey` for your user, scoped with
   `Match LocalPort 22` so borg on 2200 keeps working.
 - Authorize only the primary YubiKey's SSH key. Two `sk` keys together would
@@ -142,10 +163,11 @@ it protect themselves, and plain HTTP (Loki, metrics) does not.
 
 | source | may reach |
 | --- | --- |
-| workstations | SSH everywhere, all web vhosts, knot 2222 |
+| workstations | SSH everywhere, all web vhosts, knot 2222, helium 2200 and Loki |
 | phone, iPad | web vhosts |
 | servers | helium 2200 and Loki |
 | helium | metrics ports on every host |
+| argon | node_exporter (9100) on every host, for Glance |
 | `tag:ci` (carbon) | helium 2200 and Loki, knot 2222 for the update branch |
 | `tag:agent` | knot 2222, helium 2200 |
 
@@ -165,11 +187,15 @@ input. A container shares the kernel and is not enough for arbitrary code.
 Required:
 
 - [ ] The tap interface is not trusted. Helium drops all input from it except
-      what DHCP and DNS need. `allowedTCPPorts` is global today, so port 22
+      what DHCP and DNS need. The guest reaches helium 2200 only through its
+      own tailnet connection, by relay or by allowing its WireGuard UDP to
+      Helium's tailscaled. `allowedTCPPorts` is global today, so port 22
       must be scoped to other interfaces.
 - [ ] The guest cannot reach the home LAN or Helium's own addresses, including
       its tailnet address by way of the bridge.
 - [ ] No shared directories beyond a read-only store and the guest's own state.
+      The guest needs its own writable store overlay, since Albedo runs Nix
+      builds and `direnv`.
       No USB passthrough, since the backup disk is USB.
 - [ ] The guest has its own tailnet node, tagged `tag:agent`.
 - [ ] Its forge credentials cannot push to `main` of this repo.
