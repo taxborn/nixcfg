@@ -32,6 +32,8 @@ enable switches or profiles.
       `did:key:zDnaetyay3Shhixd3zguwC7gpfMQ7PaeQu9C6pWDufhRd9AUn` (P-256). The
       private half is in Vaultwarden.
 - [ ] Put a second copy of it offline. Vaultwarden runs on Argon with the PDS.
+- [ ] Delete `~/dev/cloudflare-origin-pull`. It holds the origin-pull CA key
+      unencrypted. Nothing reads it. Keep a copy of `upload-leaf.sh`.
 - [ ] Leave rsync.net, Helium's external HDD and Uranium's backup SSD alone
       until the new hosts are restored and checked.
 
@@ -293,6 +295,32 @@ YubiKey resets:
 
 Helium holds the second backup copy and Argon's data depends on it, so do not
 start Helium without a verified third copy.
+
+## origin-pull certificate
+
+The old CA key was kept on disk, so it is also in `/home` backups and
+snapshots. Replace the CA. Work on tmpfs:
+
+```bash
+cd "$(mktemp -d -p "$XDG_RUNTIME_DIR")"
+openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -keyout ca.key -out ca.pem \
+  -subj '/O=biscuits.at/CN=cloudflare-origin-pull-2'
+openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -keyout leaf.key -out leaf.pem \
+  -subj '/O=biscuits.at/CN=cloudflare-origin-pull-leaf-2' -CA ca.pem -CAkey ca.key \
+  -addext basicConstraints=critical,CA:FALSE -addext extendedKeyUsage=clientAuth
+openssl verify -CAfile ca.pem leaf.pem
+rm ca.key
+```
+
+Keep `leaf.key` and `leaf.pem` until step 2 is done.
+
+1. Append `ca.pem` to `keys/cloudflare-origin-pull.pem`, so it holds both CAs.
+   Deploy it to argon and carbon.
+2. Only when **both** run it, upload the leaf to the `biscuits.at` and
+   `braxton.is` zones with `upload-leaf.sh`. Check the sites load. A host
+   without the new CA answers 525.
+3. Remove the old CA from the file, deploy, and delete the old certificate in
+   Cloudflare. Delete `leaf.key`.
 
 ## what this replaces in pqc.md
 

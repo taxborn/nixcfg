@@ -31,8 +31,9 @@ the first `.age` file it cannot decrypt.
 
 ## rotating the origin-pull certificate
 
-The private half lives only in Cloudflare; nothing here needs it. Rotating means
-generating a fresh pair, uploading it there, and replacing this file. Adding
+Cloudflare holds the leaf certificate and its key. Nothing here needs a private
+key. Rotating means generating a new CA and leaf, uploading the leaf there, and
+replacing this file with the new CA. Adding
 another zone means uploading this same certificate to it.
 
 `secrets/borg/<host>/ssh_key.pub` follows the same convention one directory

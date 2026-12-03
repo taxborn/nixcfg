@@ -23,10 +23,10 @@ Two checks, because each proves something different.
   their own at the origin.
 - **Authenticated origin pulls** (`cloudflare-mtls`) prove it came from this
   zone. Caddy demands the client certificate Cloudflare presents on every
-  origin pull, so no certificate means no handshake. The public half lives in
-  `keys/cloudflare-origin-pull.pem`. The private half exists only in
-  Cloudflare. Rotating it means generating a new pair, uploading it, and
-  replacing that file. Every zone served this way needs the certificate
+  origin pull, so no certificate means no handshake. `keys/cloudflare-origin-pull.pem`
+  is the CA that signed that certificate, and Cloudflare holds the certificate
+  and its key. Keep no copy of the CA key. Rotating means a new CA and leaf,
+  uploading the leaf, and replacing that file. Every zone served this way needs the certificate
   uploaded, which includes `braxton.is` as well as `biscuits.at`. A zone
   without it gets a 525 on every request.
 
