@@ -61,7 +61,8 @@ The old YubiKey stays as it is until step 6.
 
 ## 2. build the new config
 
-This is most of the work. The spec describes the result, not the changes.
+This is most of the work. The [change list](./rebuild-changes.md) goes through it
+file by file.
 
 - [ ] Impermanence, disko layouts, tailnet policy, agent VM, SSH policy.
 - [ ] Move every use of the YubiKey age identity: `common/fleet.nix`, `extras`
@@ -72,7 +73,6 @@ This is most of the work. The spec describes the result, not the changes.
       pin, and those become different keys.
 - [ ] New borg paths for both servers, for example `borg2/<host>`.
 - [ ] A check that every `.age` file is post-quantum only.
-- [ ] Uranium's Steam NVMe and backup SSD get LUKS too.
 - [ ] Mount Helium's external HDD with `fileSystems`. Do not declare it in
       disko, which formats what it declares.
 - [ ] Remove GPG ([rebuild.md](./rebuild.md#git-signing)).
@@ -134,8 +134,8 @@ Per host:
 | host | also |
 | --- | --- |
 | carbon | spindle: restore its key and database, or re-register and re-add `NIXCFG_PUSH_KEY` and the braxton.is deploy key. New deploy key either way |
-| tungsten, uranium | Clear the firmware PK first, so lanzaboote can enroll. Read the [do-not list](../README.md#do-not) before touching Tungsten's BIOS. Enroll FIDO2 and a recovery passphrase |
-| helium | Unplug the external HDD during the install. Check Paperless and the borg repositories after |
+| tungsten, uranium, helium | Clear the firmware PK first, so lanzaboote can enroll. Read the [do-not list](../README.md#do-not) before touching Tungsten's BIOS. Enroll FIDO2 and a recovery passphrase |
+| helium also | Unplug the external HDD during the install. Check Paperless and the borg repositories after |
 | agent VM | Redo the `albedo`, `gh` and `tg` logins. Register its new signing key |
 | argon | Lower DNS TTLs beforehand if the IP changes. Update `keys/knot_argon.pub` if the knot's host key changed |
 

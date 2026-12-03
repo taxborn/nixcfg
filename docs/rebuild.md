@@ -89,11 +89,12 @@ and libvirt state.
 This list is a start. Build the final one from each host's evaluated services
 and a listing of `/var/lib`.
 
-- [ ] Add a check that fails when a unit's `StateDirectory` is not persisted.
-      It will not catch services that write elsewhere, so test a reboot after a
-      restore on every host.
-- [ ] Back up `/persist` (and `/home`). Rework the excludes for the new paths,
-      and keep the dump staging path out of them. See
+- [ ] Build the list from each live host's `/var/lib`, and check what was
+      written to the wiped root after a restore. Unit `StateDirectory` settings
+      miss about half of it
+      ([persist list](./rebuild-changes.md#persist-list)).
+- [ ] Keep backing up `/var/lib`, `/home` and `/etc` through the bind mounts,
+      so the database excludes keep matching. See
       [backups](./backups.md#databases).
 - [ ] A tmpfs root uses RAM. Check that nothing large writes outside persisted
       paths, such as Nix builds and spindle clones.
