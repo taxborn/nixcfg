@@ -26,12 +26,17 @@ Edit [`config.kdl`](../modules/home/niri/config.kdl) for Niri. Home Manager inst
 `~/.config/niri/config.kdl`. It preserves the existing display setup:
 
 - Uranium's KTC H27T22 (DP-3) uses 2560×1440 at 165 Hz, scale 1, position 0,0.
-- Uranium's KTC H27T22S (DP-2) uses 2560×1440 at 180 Hz, scale 1, position 2560,0.
+- Uranium's KTC H27T22S (DP-2) uses 2560×1440 at 180 Hz, scale 1, position 2560,0. It is the main monitor, so it has focus at startup.
 - eDP-1 uses its preferred mode and scale 2.
 
 External monitors are matched by make, model and serial, not by connector.
 Tungsten's Intel GPU also has DP-3 and HDMI-A-1 connectors. A connector match
 would apply Uranium's modes and positions to any monitor plugged into the laptop.
+
+External monitor brightness goes over DDC/CI. The workstation module installs
+`ddcutil`, loads I2C support and adds the owner to the `i2c` group, and the
+Noctalia seed sets `brightness.enable_ddcutil`. A machine that already has a
+`config.toml` needs that setting turned on once by hand.
 
 Home Manager copies [`noctalia.toml`](../modules/home/niri/noctalia.toml) to
 `~/.config/noctalia/config.toml` only when that file does not exist. The seed

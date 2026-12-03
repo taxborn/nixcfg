@@ -8,6 +8,7 @@ output "Shenzhen KTC Technology Group H27T22S 0x00000001" {
     mode "2560x1440@180.000"
     position x=2560 y=0
     scale 1
+    focus-at-startup
 }
 
 output "eDP-1" {
@@ -62,8 +63,7 @@ binds {
     XF86AudioPrev allow-when-locked=true repeat=false { spawn "playerctl" "previous"; }
 
     // Noctalia owns the backlight and draws the OSD, so these go through it
-    // rather than brightnessctl. External monitors stay dark until DDC is
-    // wired up: Noctalia needs ddcutil plus hardware.i2c, neither present.
+    // rather than brightnessctl.
     XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
     XF86KbdBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "keyboard-backlight-up"; }

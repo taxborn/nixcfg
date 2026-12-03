@@ -6,6 +6,9 @@ enabled = true
 lock_before_suspend = true
 fingerprint = false
 
+[brightness]
+enable_ddcutil = true
+
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 
