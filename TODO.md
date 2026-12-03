@@ -2,6 +2,11 @@
 
 ## open
 
+The [rebuild runbook](./docs/rebuild-runbook.md) is the main open work. It
+replaces the tailnet policy item below. A reinstall also makes the Minecraft
+cleanup and the Postgres collation check unnecessary. The monitoring item is
+needed before Argon goes down.
+
 - minecraft: the worlds are moved to `/var/lib/minecraft/<name>`. Once players
   have connected, remove `/home/taxborn/public/<name>` on argon and carbon. The
   sandbox has not run against a live pack, so if a mod fails read the journal

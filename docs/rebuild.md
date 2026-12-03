@@ -4,7 +4,8 @@ Status: draft, 2026-12-02. Nothing here has been applied.
 
 Every host is wiped and reinstalled. Goals: declarative, extendable,
 impermanent, minimal, and post-quantum where released software allows.
-Background and sources are in [pqc.md](./pqc.md).
+Background and sources are in [pqc.md](./pqc.md). The ordered steps are in the
+[runbook](./rebuild-runbook.md).
 
 ## decided
 
@@ -20,22 +21,7 @@ Background and sources are in [pqc.md](./pqc.md).
 Kept from today: flake-parts, one file per service, `homelab.nix`, and no
 enable switches or profiles.
 
-## before wiping anything
-
-- [ ] Decrypt the old secrets you need, borg passphrases first, into an offline
-      bundle encrypted to a new post-quantum age identity. Leave the YubiKey
-      untouched until restores are verified.
-- [ ] Run `just restore-all`. Test a restore of the PDS database and blobs, the
-      knot, Vaultwarden, Paperless and both Minecraft worlds.
-- [ ] Keep a copy of the data outside rsync.net, Helium and Uranium.
-- [x] Add your own PLC rotation key, first in the list. Done 2026-12-02,
-      `did:key:zDnaetyay3Shhixd3zguwC7gpfMQ7PaeQu9C6pWDufhRd9AUn` (P-256). The
-      private half is in Vaultwarden.
-- [ ] Put a second copy of it offline. Vaultwarden runs on Argon with the PDS.
-- [ ] Delete `~/dev/cloudflare-origin-pull`. It holds the origin-pull CA key
-      unencrypted. Nothing reads it. Keep a copy of `upload-leaf.sh`.
-- [ ] Leave rsync.net, Helium's external HDD and Uranium's backup SSD alone
-      until the new hosts are restored and checked.
+## data
 
 **Restore per service, never all of `/etc` or `/var/lib`.** That would bring
 back old host keys, Tailscale identities and Secure Boot keys.
@@ -117,14 +103,14 @@ and a listing of `/var/lib`.
 | class | layout |
 | --- | --- |
 | workstations | mdraid, LUKS2 `aes-xts-plain64` with `--key-size=512`, FIDO2 on both YubiKeys, recovery passphrase, lanzaboote |
-| helium | LUKS2 bound to the TPM with Secure Boot, so it reboots unattended. Recovery passphrase. External HDD declared in disko |
+| helium | LUKS2 bound to the TPM with Secure Boot, so it reboots unattended. Recovery passphrase. External HDD mounted with `fileSystems`, not declared in disko |
 | OVH | no LUKS. Unlocking needs SSH in early boot and protects little against the provider |
 
 ## keys and secrets
 
 | key | where | note |
 | --- | --- | --- |
-| user SSH, hardware | `ed25519-sk` on the primary YubiKey | OpenSSH agent, not gpg-agent |
+| user SSH, hardware | `ed25519-sk` on the YubiKey in daily use | OpenSSH agent, not gpg-agent |
 | user SSH, post-quantum | `mldsa44-ed25519` file per workstation | passphrase. `ssh-agent` accepts it (tested) |
 | host SSH | ed25519 and ML-DSA, no RSA | pin both |
 | host age | native `age1pq1`, one per host | |
@@ -144,8 +130,8 @@ hosts with `IdentitiesOnly`.
   `ControlPersist` for the fleet hosts.
 - Servers require `publickey,publickey` for your user, scoped with
   `Match LocalPort 22` so borg on 2200 keeps working.
-- Authorize only the primary YubiKey's SSH key. Two `sk` keys together would
-  satisfy the requirement with nothing post-quantum. If the primary is lost,
+- Authorize only the SSH key of the YubiKey in daily use. Two `sk` keys together would
+  satisfy the requirement with nothing post-quantum. If it is lost,
   use the console.
 - Stay on agenix. Give each host its own password hash and ntfy token.
 - Add a check that every `.age` file has only post-quantum stanzas. age rejects
@@ -260,41 +246,6 @@ Changes that follow:
   `.tangled/workflows/flake-update.yml`, which names hosts.
 - `albedo.nix` loses the `agent-egress` chain once the VM firewall replaces it.
 - Its logins (`albedo`, `gh`, `tg`) are redone by hand.
-
-## order
-
-1. **Mirror code to GitHub.** Repoint `origin` there and drop the knot push URL.
-   Keep a `pre-rebuild` tag, since exporting old archives needs the old
-   `secrets/`.
-2. **New identity on the spare YubiKey.** Add its keys to GitHub, rsync.net and
-   Tangled. The primary stays untouched until step 8. Check every account login
-   works without Vaultwarden. Make the recovery age identity.
-3. **Build and VM-test the new config.** Nothing is down yet.
-4. **Offline kit.** Recovery identity and PLC rotation key somewhere off Argon
-   and Uranium, an encrypted Bitwarden export, old borg passphrases, an
-   installer USB and a local clone of this repo.
-5. **Tailnet policy**, allowing old and new hosts.
-6. **Freeze, back up and export.** Old hosts cannot back up to a rebuilt
-   Helium (new host key, new `authorized_keys`). So either freeze every host and
-   export every tarball before any wipe, which is one long outage, or export the
-   hosts after Helium from rsync.net.
-7. **Rebuild:** Carbon, Tungsten, Helium, agent VM, Argon, Uranium. Restore and
-   reboot test after each. Unplug Helium's external HDD during its install.
-   Tungsten must work as the admin machine before Uranium goes. Give new borg
-   repositories new paths, so they do not collide with the old ones.
-8. **Retire** old borg repositories, keys and tailnet nodes. Then reset the old
-   primary and enroll it as the spare.
-
-YubiKey resets:
-
-- Do not run `ykman fido reset`. It breaks every WebAuthn and U2F login,
-  GitHub included. New `ed25519-sk` keys do not need it.
-- Reset OpenPGP only after GitHub and rsync.net accept the new key.
-- Reset PIV only after the old borg passphrases are in the recovery bundle. It
-  is the only thing that decrypts the old `.age` files once hosts are wiped.
-
-Helium holds the second backup copy and Argon's data depends on it, so do not
-start Helium without a verified third copy.
 
 ## origin-pull certificate
 
