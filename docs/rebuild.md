@@ -28,7 +28,10 @@ enable switches or profiles.
 - [ ] Run `just restore-all`. Test a restore of the PDS database and blobs, the
       knot, Vaultwarden, Paperless and both Minecraft worlds.
 - [ ] Keep a copy of the data outside rsync.net, Helium and Uranium.
-- [ ] Confirm you hold your own PLC rotation key for your ATProto identity.
+- [ ] Add your own PLC rotation key, first in the list, and keep the private half
+      offline. On 2026-12-02 the DID had one rotation key, the same as its
+      signing key, so only the PDS can change the identity.
+      `goat account plc add-rotation-key --first`.
 - [ ] Leave rsync.net, Helium's external HDD and Uranium's backup SSD alone
       until the new hosts are restored and checked.
 
