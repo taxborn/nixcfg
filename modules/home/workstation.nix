@@ -47,7 +47,6 @@
       obsidian = {
         enable = true;
         cli.enable = true;
-        package = pkgs.obsidian.override { electron = pkgs.electron_44; };
       };
       obs-studio.enable = true;
     };

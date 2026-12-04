@@ -145,7 +145,8 @@ Catppuccin's `autoEnable` makes theming opt-out.
 - **Atuin** syncs ciphertext to Argon. Run `atuin register` once, then
   `atuin key` to carry the key to another machine. Atuin owns Ctrl-R, and fzf
   keeps Ctrl-T and Alt-C. `nix-your-shell` keeps fish inside `nix develop`.
-- **Obsidian** runs on Electron 44, because 43.8.3 breaks its renderer preload.
+- **Obsidian** takes nixpkgs' Electron. Do not override it back to 44, which
+  fails to index the vault (NixOS/nixpkgs#594743).
 - **nix-search.** manix is pointed at this flake's nixpkgs and home-manager
   through `NIX_PATH`. Left alone it falls through to nix-darwin's options and
   answers with Darwin defaults. Run `manix -u` after a flake update. `ns` is an
