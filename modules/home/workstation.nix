@@ -12,6 +12,7 @@
     ./programs/ghostty.nix
     ./programs/neovim/workstation.nix
     ./programs/nix-search.nix
+    ./programs/update-watch.nix
     ./programs/yubikey.nix
     ./programs/zed.nix
   ];
