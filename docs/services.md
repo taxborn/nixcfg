@@ -18,7 +18,7 @@ client (see [backups](./backups.md#databases)).
 | vaultwarden | argon | SQLite | `sqlite3 .dump` |
 | braxton-is | carbon | releases from CI | releases excluded |
 | tangled spindle | carbon | SQLite with CI secrets | `sqlite3 .dump` |
-| paperless | helium | postgres plus documents | `pg_dumpall` |
+| paperless (disabled 2026-12-04) | helium | postgres plus documents, left on disk | none while disabled |
 | monitoring server | helium | see [monitoring](./monitoring.md) | excluded |
 
 ## pinned services
@@ -152,6 +152,11 @@ these hosts have no useful reverse DNS. Paperless sends password resets to
 the owner's mailbox, not to `infra@`, which is a send-only identity.
 
 ## paperless
+
+Disabled on 2026-12-04. `/var/lib/paperless` and `/var/lib/postgresql` stay on
+Helium. With the service off, the module drops its dump requirement, so later
+archives hold the stopped cluster's files instead of a `pg_dumpall`. Set
+`services.paperless.enable = true` to bring back the service, vhost and dump.
 
 - PostgreSQL, not the default SQLite. Paperless only migrates between engines
   through a full export and re-import, so this was decided at install.

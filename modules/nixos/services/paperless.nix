@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   self,
   ...
 }:
@@ -16,12 +17,12 @@ in
     })
   ];
 
-  homelab.backups.postgresqlDumpAll = true;
+  homelab.backups.postgresqlDumpAll = lib.mkIf config.services.paperless.enable true;
 
   age.secrets.paperless.file = "${self}/secrets/paperless.age";
 
   services.paperless = {
-    enable = true;
+    enable = false;
 
     # Required on first start, or no admin account is created.
     environmentFile = config.age.secrets.paperless.path;

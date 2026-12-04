@@ -23,13 +23,15 @@ in
       reverse_proxy 127.0.0.1:${toString networkMap.albedo.port}
     '';
 
-    ${networkMap.paperless.domain}.extraConfig = ''
-      encode zstd gzip
+    ${networkMap.paperless.domain} = lib.mkIf config.services.paperless.enable {
+      extraConfig = ''
+        encode zstd gzip
 
-      import cloudflare-dns
+        import cloudflare-dns
 
-      reverse_proxy 127.0.0.1:${toString networkMap.paperless.port}
-    '';
+        reverse_proxy 127.0.0.1:${toString networkMap.paperless.port}
+      '';
+    };
 
     ${networkMap.grafana.domain}.extraConfig = ''
       encode zstd gzip

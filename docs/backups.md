@@ -323,7 +323,8 @@ configuration.
 
 Argon takes `pg_dumpall` for Tranquil and Atuin, and SQLite dumps for Piper and
 Vaultwarden.
-Helium takes the PostgreSQL dump for Paperless and a SQLite dump of Albedo's database. Carbon takes a SQLite dump of
+Helium takes a SQLite dump of Albedo's database. Its PostgreSQL dump is off while
+Paperless is [disabled](./services.md#paperless). Carbon takes a SQLite dump of
 the Tangled spindle's database.
 
 The SQLite exclude carries a trailing glob for a reason: `-wal` and `-shm` sit

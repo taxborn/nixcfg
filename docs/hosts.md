@@ -110,7 +110,7 @@ server, reaching its own repository by local path rather than ssh'ing to itself.
 
 | service | vHost | port | notes |
 | --- | --- | --- | --- |
-| [Paperless-ngx](../modules/nixos/services/paperless.nix) | `docs.biscuits.at` | 3004 | PostgreSQL; public A record pointing at a tailnet address |
+| [Paperless-ngx](../modules/nixos/services/paperless.nix) | `docs.biscuits.at` | 3004 | disabled 2026-12-04; PostgreSQL; public A record pointing at a tailnet address |
 | [Grafana](./monitoring.md) | `grafana.biscuits.at` | 3009 | with Prometheus, Loki and Alertmanager on loopback; public A record pointing at a tailnet address |
 | [borg repositories](./backups.md) | | ssh | `/mnt/hdd/borg/<host>` for every other host |
 
