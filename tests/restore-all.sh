@@ -24,7 +24,7 @@ for host in argon carbon helium tungsten uranium; do
     grep -E "^restore-dr $host " calls
 done
 grep -Fx 'restore-dr helium rsync' calls
-grep -Fx 'restore-dr uranium helium rsync' calls
+grep -Fx 'restore-dr uranium rsync' calls
 test "$(grep -c '^SKIP  tier 2' success.log)" = 2
 
 : >calls
@@ -32,7 +32,7 @@ if FAIL_RESTORE=1 bash "$RESTORE_RUNNER" >failure.log; then
     echo 'A failed canary test must fail the overall run.' >&2
     exit 1
 fi
-grep -Fx 'restore-dr uranium helium rsync' calls
+grep -Fx 'restore-dr uranium rsync' calls
 grep -F 'FAIL  tier 1  carbon' failure.log
 
 : >calls

@@ -129,7 +129,7 @@ lib.runTests {
     expr = lib.mapAttrs (
       _: repo: map (db: { inherit (db) name path; }) repo.sqlite_databases
     ) movedPaths.services.borgmatic.configurations;
-    expected = lib.genAttrs [ "rsync" "helium" ] (_: [
+    expected = lib.genAttrs [ "rsync" ] (_: [
       {
         name = "tealfm-piper";
         path = "/var/lib/tealfm-piper/moved.db";

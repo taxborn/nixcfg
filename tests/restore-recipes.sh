@@ -7,8 +7,11 @@ export XDG_RUNTIME_DIR="$PWD/runtime"
 export RECIPE_CALLS="$PWD/calls"
 export MOCK_PLAN="$PWD/plan.json"
 # Deliberately different from deployed destinations, including the remote binary.
+# The second remote repository keeps multi-repository restores covered.
 jq '.argon.rsync.path = "ssh://backup@example.test/./moved/argon" |
-    .argon.rsync.remotePath = "borg-custom"' "$RESTORE_PLAN" >"$MOCK_PLAN"
+    .argon.rsync.remotePath = "borg-custom" |
+    .argon.helium = { path: "ssh://backup@helium.test//moved/argon", tier2: true }' \
+    "$RESTORE_PLAN" >"$MOCK_PLAN"
 cat >mock-bin/agenix <<'MOCK'
 #!/usr/bin/env bash
 printf 'decrypt\n' >>"$RECIPE_CALLS"
