@@ -28,6 +28,9 @@ in
     alerts = "alerts";
   };
 
+  # Temporary, see modules/nixos/common/migration-ssh.nix.
+  migrationSshPort = 2022;
+
   rsyncNet = {
     user = "de4388";
     host = "de4388.rsync.net";

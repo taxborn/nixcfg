@@ -41,6 +41,8 @@ in
 
     ntfy.topics = mkOption { type = types.attrsOf types.str; };
 
+    migrationSshPort = mkOption { type = port; };
+
     rsyncNet = {
       user = mkOption { type = types.str; };
       host = mkOption { type = types.str; };

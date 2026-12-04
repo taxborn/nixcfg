@@ -170,16 +170,12 @@ in
           remotePath = "borg14";
         };
 
+      }
+      # Clients stopped backing up to the backup server ahead of its reinstall.
+      // lib.optionalAttrs (hostname == backupServer.host) {
         ${backupServer.host} = lib.mkDefault {
           label = backupServer.host;
-          path =
-            if hostname == backupServer.host then
-              "${backupServer.basePath}/${hostname}"
-            else
-              # The double slash makes the path absolute.
-              "ssh://${backupServer.user}@${
-                config.homelab.hosts.${backupServer.host}
-              }:${toString backupServer.port}/${backupServer.basePath}/${hostname}";
+          path = "${backupServer.basePath}/${hostname}";
         };
       };
 

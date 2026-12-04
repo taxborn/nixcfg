@@ -9,6 +9,7 @@
   imports = [
     ./btrfs.nix
     ./fleet.nix
+    ./migration-ssh.nix
     ./nix.nix
     ./ssh.nix
     ./swap.nix
