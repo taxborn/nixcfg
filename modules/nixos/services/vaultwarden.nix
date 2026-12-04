@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   self,
   ...
 }:
@@ -7,13 +8,15 @@ let
   networkMap = config.homelab.services;
 in
 {
-  homelab.backups.sqliteDatabases.vaultwarden = "/var/lib/vaultwarden/db.sqlite3";
+  homelab.backups.sqliteDatabases = lib.mkIf config.services.vaultwarden.enable {
+    vaultwarden = "/var/lib/vaultwarden/db.sqlite3";
+  };
 
   age.secrets.vaultwarden.file = "${self}/secrets/vaultwarden.age";
 
   services.vaultwarden = {
     environmentFile = config.age.secrets.vaultwarden.path;
-    enable = true;
+    enable = false;
     config = {
       DOMAIN = "https://${networkMap.vaultwarden.domain}";
       ROCKET_PORT = networkMap.vaultwarden.port;

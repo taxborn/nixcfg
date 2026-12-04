@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   networkMap = config.homelab.services;
 
@@ -77,14 +77,16 @@ in
       }
     '';
 
-    ${networkMap.vaultwarden.domain}.extraConfig = ''
-      import cloudflare-mtls
+    ${networkMap.vaultwarden.domain} = lib.mkIf config.services.vaultwarden.enable {
+      extraConfig = ''
+        import cloudflare-mtls
 
-      encode zstd gzip
-      reverse_proxy 127.0.0.1:${toString networkMap.vaultwarden.port} {
-        import client-ip
-      }
-    '';
+        encode zstd gzip
+        reverse_proxy 127.0.0.1:${toString networkMap.vaultwarden.port} {
+          import client-ip
+        }
+      '';
+    };
 
     # `{remote_host}` is the TCP peer. `header_up` replaces, so a forged X-Forwarded-For never reaches the PDS.
     ${networkMap.pds.domain} = {

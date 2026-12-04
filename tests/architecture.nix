@@ -134,11 +134,6 @@ lib.runTests {
         name = "tealfm-piper";
         path = "/var/lib/tealfm-piper/moved.db";
       }
-      {
-        # a fixed path, so it does not move with piper's
-        name = "vaultwarden";
-        path = "/var/lib/vaultwarden/db.sqlite3";
-      }
     ]);
   };
 }

@@ -68,11 +68,11 @@ the `directVHosts` exceptions.
 | [Piper](../modules/nixos/services/piper.nix) | `piper.biscuits.at` | 3005 | teal.fm music tracker |
 | [Tangled knot](../modules/nixos/services/tangled/knot.nix) | `knot.biscuits.at` | 3011 | git server, no database; git over SSH on 2222, tailnet-only; proxied record, covered by the zone wildcard |
 | [Tranquil PDS](../modules/nixos/services/tranquil-pds.nix) | `pds.biscuits.at` + `*.pds.biscuits.at` | 3003 | ATProto PDS, PostgreSQL |
-| [Vaultwarden](../modules/nixos/services/vaultwarden.nix) | `vw.biscuits.at` | 3001 | |
+| [Vaultwarden](../modules/nixos/services/vaultwarden.nix) | `vw.biscuits.at` | 3001 | disabled 2026-12-04 |
 | [Minecraft](../modules/nixos/services/minecraft.nix) (`mnb`) | | 25565 | not behind Caddy; `openFirewall` for friends outside the tailnet; fail2ban jail |
 
 The service modules register `pg_dumpall` for Atuin and Tranquil and SQLite
-dumps for Piper and Vaultwarden.
+dumps for Piper. Vaultwarden is disabled, so it registers none.
 
 The PDS is why the two `pds` records are the only DNS-only names in the zone.
 Cloudflare's universal certificate does not cover a second label,

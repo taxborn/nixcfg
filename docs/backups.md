@@ -321,8 +321,8 @@ therefore carries its dump requirement with it. Repository and retention
 choices remain with the host. Piper reads its database path from its service
 configuration.
 
-Argon takes `pg_dumpall` for Tranquil and Atuin, and SQLite dumps for Piper and
-Vaultwarden.
+Argon takes `pg_dumpall` for Tranquil and Atuin, and a SQLite dump for Piper.
+Vaultwarden is [disabled](./services.md#vaultwarden), so it takes no dump.
 Helium takes a SQLite dump of Albedo's database. Its PostgreSQL dump is off while
 Paperless is [disabled](./services.md#paperless). Carbon takes a SQLite dump of
 the Tangled spindle's database.

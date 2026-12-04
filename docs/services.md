@@ -15,7 +15,7 @@ client (see [backups](./backups.md#databases)).
 | piper | argon | SQLite | `sqlite3 .dump` |
 | tangled knot | argon | git under `/var/lib/knot` | files |
 | tranquil-pds | argon | postgres plus blobs | `pg_dumpall` |
-| vaultwarden | argon | SQLite | `sqlite3 .dump` |
+| vaultwarden (disabled 2026-12-04) | argon | SQLite, left on disk | none while disabled |
 | braxton-is | carbon | releases from CI | releases excluded |
 | tangled spindle | carbon | SQLite with CI secrets | `sqlite3 .dump` |
 | paperless (disabled 2026-12-04) | helium | postgres plus documents, left on disk | none while disabled |
@@ -134,6 +134,9 @@ The state directory is excluded from backups. Everything in it is rebuilt from
 the secret or is a disposable cache, and it holds two live SQLite files.
 
 ## vaultwarden
+
+Disabled on 2026-12-04 after migrating away. `/var/lib/vaultwarden` stays on
+Argon, and with the dump off later archives hold the stopped database files.
 
 The vault is dumped through SQLite rather than archived as live files, and
 `backupDir` stays null. `ROCKET_ADDRESS` is loopback. Until `f1bdfff` it was an
